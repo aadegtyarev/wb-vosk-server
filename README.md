@@ -91,3 +91,21 @@ arduino-cli upload -p /dev/ttyUSB0 --fqbn m5stack:esp32:m5stack-atom my_sketch
 
 Теперь можно писать и компилировать скетчи прямо в **VSCode**.
 
+## Использование WakeWord
+
+### Установка Tensorflow
+```sh
+arduino-cli lib update-index
+arduino-cli lib install "TensorFlowLite_ESP32"
+arduino-cli lib install "EloquentTinyML"
+```
+
+### Подготовка модели
+
+Скачать .tflite-файл модели из репозитория: https://github.com/esphome/micro-wake-word-models/tree/main/models
+
+Конвертируйте модель в массив C-байтов (для встраивания в код):
+```sh
+xxd -i okay_nabu.tflite > model.h
+```
+После этого модель можно использовать в проекте.
